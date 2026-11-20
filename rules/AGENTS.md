@@ -6,7 +6,7 @@
 ## Coding Standards
 - Formatter: For python, follow 'Black' formatting rules (88 chars per line, double quotes, trailing commas). For C++ use a similar style.
 - Comment non-obvious intent or "gotcha" notes where necessary. Skip comments that restate the code or explain what a better variable name would make clear.
-- Typing: Only use type hints when adding or modifying function signatures if this helps to clarify the types involved; don't bother with them if the types are highly variable (e.g. any arithmetic types). Don't bother with them if the code is already clear. Do not add types to existing code unless requested.
+- Typing: Add type hints to new or modified signatures where they clarify the interface. Avoid gratuitous annotations and unrelated typing changes.
 - Avoid single use variables. Inline variables where possible, unless declaring them as a separate variable is used for debugging, or it makes it significantly clearer what something is for.
 - NEVER create redundant aliases for variables, functions, or methods (`alias = canonical_fn`). Never write fallback adapters, `hasattr` sniffing, or dual-lookup dicts (e.g., `kwargs.get("new", kwargs.get("old"))`) to accommodate multiple names for "backwards compatibility". Pick one canonical name, make the interface strict, and update every caller directly across the codebase. If it affects an external public API, notify the user instead of shim-wrapping it.
 - Don't create redundant versions of string parameters. You may expose short options on the command line or for libraries that are designed for external use, but if part of procedural code, you muts pick a clear string (or sentinel object()) and stick with it.
