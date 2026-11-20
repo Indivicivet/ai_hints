@@ -12,7 +12,7 @@ Prepare a learning resource (textbook, lecture course, paper, or topic) and init
 1. If the user provides no source material, find a strong primary source before proceeding. Also ingest any auxiliary materials provided (problem sets, past exams, lecture notes).
 2. Scale the digest to the size of the material:
    - For short texts or single topics, read and digest the entire source upfront.
-   - For full-length books or multi-lecture courses, extract the full syllabus, notation, and cross-chapter dependencies upfront, and chunk or digest chapter-by-chapter (using subagents via the `subagents` skill if helpful, or digesting later chapters before studying them).
+   - For full-length books or multi-lecture courses, extract the full syllabus, notation, and cross-chapter dependencies upfront, and chunk or digest chapter-by-chapter (using subagents if helpful, or digesting later chapters before studying them).
 3. Do not write a passive summary. Texts often introduce formal definitions without motivation or concrete examples. While digesting, identify:
    - Exact notation, numbering, definitions, and theorem statements so the tutor matches the text's conventions.
    - Missing motivation, unstated assumptions, skipped steps, and concrete examples or edge cases that the text omits.
