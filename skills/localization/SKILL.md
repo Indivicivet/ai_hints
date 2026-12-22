@@ -12,3 +12,4 @@ description: Add or update UI localization, translations, or language switchers 
 - Call `hide()` and `setParent(None)` before `deleteLater()` when rebuilding Qt layouts, or old widgets overlap during repaint.
 - Leave existing US/UK spellings alone unless asked.
 - Do a final pass over all translated strings to check whether each fits the context (tone, domain terminology, and brevity for its widget).
+- Show at least one screenshot of the localized UI to the user.
