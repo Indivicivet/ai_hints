@@ -83,6 +83,7 @@ Skills developed based on workflow, desired assumptions etc -- typically using G
 - [clang-format-black](./skills/clang-format-black/SKILL.md): Format C/C++ (and supported languages) using clang-format with a black-esque style configuration.
 - [desktop-gui](./skills/desktop-gui/SKILL.md): Guidelines for building desktop GUIs (PySide6 default, slider-spinbox sync, theme safety).
 - [large-task-git-usage](./skills/large-task-git-usage/SKILL.md): Manage branches and step-by-step checkpoint commits during multi-step, large-scope tasks.
+- [localization](./skills/localization/SKILL.md): Avoid common traps when localizing desktop GUIs (plain module naming, no leaked org names, drawn flag icons on Windows, consistent switcher placement, safe layout rebuilds).
 - [optimizer-cma](./skills/optimizer-cma/SKILL.md): Run black-box optimization with CMA-ES using clean ask-tell loops, native bounds, and evaluated baselines.
 - [safe-commit](./skills/safe-commit/SKILL.md): Stage specific files, review staged diffs, and write structured commit messages.
 - [sort-out-imports](./skills/sort-out-imports/SKILL.md): Tidy Python imports via isort and enforce explicit namespace imports.
