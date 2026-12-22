@@ -5,11 +5,9 @@ description: Add or update UI localization, translations, or language switchers 
 
 # Localization
 
-Stop these default habits when adding localization:
-
-- **Name the module `localization.py` (or plain equivalent), not `i18n`.** Do not use `i18n` jargon in filenames, variables, or helper names.
-- **Do not hardcode org or repo names into `QSettings` or config paths.** Never scrape a parent directory name or repository name into settings keys; pass the app name alone.
-- **Do not use Unicode flag emojis on Windows.** Segoe UI Emoji omits regional flags and renders them as bare two-letter country codes. Draw `QIcon` flags (2x DPI) instead and visually inspect the rendered toggle.
-- **Put the language switcher in the same corner on every page.** Keep it fixed in the top-right (or whichever corner the main workspace uses) across startup screens, pickers, and the main view, synced to one manager.
-- **Hide and unparent before `deleteLater()` when rebuilding layouts.** In Qt, calling `takeAt()` and `deleteLater()` alone leaves old widgets overlapping new ones during repaint; call `hide()` and `setParent(None)` first.
-- **Leave existing English spelling alone unless asked.** Do not burn diffs rewriting US vs UK spellings in existing copy (such as `center` vs `centre`).
+- Name the module `localization.py`, not `i18n`. Skip `i18n` in filenames and identifiers.
+- Pass only the app name to `QSettings` or config paths. Never pull org, repo, or parent folder names into code.
+- Don't use Unicode flag emojis on Windows; Segoe UI Emoji renders them as two-letter codes. Draw 2x DPI `QIcon` flags and inspect the screenshot.
+- Keep the language toggle in the same corner on every page, synced to one manager.
+- Call `hide()` and `setParent(None)` before `deleteLater()` when rebuilding Qt layouts, or old widgets overlap during repaint.
+- Leave existing US/UK spellings alone unless asked.
