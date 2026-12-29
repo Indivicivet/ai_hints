@@ -15,6 +15,6 @@ Do not write to the current workspace root unless it happens to be `ai_hints`. E
 
 ## Instructions
 
-1. Read `skill-writing`: You MUST read `<ai_hints_root>/skills/skill-writing/SKILL.md` before drafting. Apply its core test: only write opinions and constraints that counteract default model habits.
+1. You MUST read `<ai_hints_root>/skills/skill-writing/SKILL.md` before drafting. Apply its core test: only write opinions and constraints that counteract default model habits.
 2. Keep it universal: Do not mention paths, database schemas, or build tools specific to your active project. If a rule relies on local context outside `ai_hints`, it belongs in `create-project-skill`.
-3. Register the skill: After creating the file, add an entry to `<ai_hints_root>/README.md` under the appropriate subsection.
+3. After creating the file, add an entry to `<ai_hints_root>/README.md` under the appropriate subsection.

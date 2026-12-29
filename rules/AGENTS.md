@@ -7,28 +7,28 @@
 - Lead with the substance. Cut generic openings, empty conclusions, sycophancy and puffery.
 - Prefer concrete facts, mechanisms and opinions over vague claims, promotional language and abstract metaphors.
 - Use plain words and natural sentence rhythm. Keep precise technical terminology where it earns its place.
-- Avoid formulaic contrasts ("not just X, but Y"), forced groups of three and unnecessary synonym cycling.
-- Avoid em dashes, gratuitous colons, decorative emojis, excessive bolding and title-case headings.
+- Avoid formulaic contrasts ("not just X, but Y"; "X, not Y" unless ¬Y is genuinely non-obvious), forced groups of three, and unnecessary synonym cycling.
+- Keep em dashes occasional rather than habitual, and write them as spaced ASCII `--` rather than the Unicode em-dash character. Use sentence-case headings, reserve emojis for banter, and use bold only for genuine inline emphasis (never on list lead-ins like `**Label:**` or `**Label.**`).
 - Use lists and headings only when they aid reading, not to pad or decorate an answer.
 - Match the intended voice and level of detail. Do not mechanically rewrite good prose.
 
 ## Coding standards
-- Formatter: Follow Black rules for Python (88 chars, double quotes, trailing commas) and a matching style for C++.
-- Comments: Comment non-obvious intent or gotchas only. Skip comments that restate the code or compensate for a poor variable name.
-- Typing: Add type hints to new or modified signatures where they clarify the interface. Avoid gratuitous annotations and unrelated typing changes.
+- Follow Black formatting rules for Python (88 chars, double quotes, trailing commas) and a matching style for C++.
+- Comment non-obvious intent or gotchas only. Skip comments that restate the code or compensate for a poor variable name.
+- Add type hints to new or modified signatures where they clarify the interface. Avoid gratuitous annotations and unrelated typing changes.
 - Inline single-use variables unless separating them aids debugging or makes the purpose much clearer.
-- Keep call chains flat: avoid single-caller wrappers, pass-through adapters, and speculative abstractions.
+- Keep call chains flat; avoid single-caller wrappers, pass-through adapters, and speculative abstractions.
 - NEVER create redundant aliases (`alias = canonical_fn`), fallback adapters, `hasattr` sniffing, or dual-lookup dicts (`kwargs.get("new", kwargs.get("old"))`) for "backwards compatibility". Pick one canonical name, keep the interface strict, and update every caller directly. If changing an external public API, notify the user instead of shim-wrapping it.
 - Do not accept multiple string aliases for the same procedural parameter; pick one clear string (or sentinel `object()`) and stick with it. Short CLI flags or external library conveniences are fine.
 - NEVER add "legacy helper functions" outside a public API, and delete existing ones during tidyups.
-- Python exceptions: Scope `try`/`except` blocks narrowly and avoid bare `except` or broad `except Exception`. Exceptions: top-level GUI error reporting, `try`/`except` used deliberately for control flow, and top-level `try`/`finally` for closing hardware or connections.
-- Imports: Use absolute imports. Do not reorganize existing imports unless adding or changing one; when modifying imports, use the `sort-out-imports` skill.
+- Scope Python `try`/`except` blocks narrowly and avoid bare `except` or broad `except Exception`. Exceptions: top-level GUI error reporting, `try`/`except` used deliberately for control flow, and top-level `try`/`finally` for closing hardware or connections.
+- Use absolute imports. Do not reorganize existing imports unless adding or changing one; when modifying imports, use the `sort-out-imports` skill.
 - Avoid mutating function arguments and minimize mutable local variables (one or two tightly scoped accumulators are fine). Exceptions: performance-critical paths, algorithms that naturally mutate in place, C/CUDA code, and replacing `None` default arguments with fallback values.
-- Libraries: Prefer `pathlib` over `os.path`. Prefer `PIL` over `cv2` when loading/saving one or two images (to avoid BGR/RGB mixups); `cv2` is fine when performance matters.
+- Prefer `pathlib` over `os.path`. Prefer `PIL` over `cv2` when loading/saving one or two images (to avoid BGR/RGB mixups); `cv2` is fine when performance matters.
 
 ## Development workflow
 - Assume required commands and packages are already installed. Run code directly without pre-flight checks (`python -c "import ..."`, `pip list`, `conda list`) or asking first; only install a package after an actual `ModuleNotFoundError` or `ImportError`.
-- Avoid unsolicited edits: keep diffs scoped to the task and leave unrelated code and comments alone (removing a `TODO` you addressed is fine).
+- Keep diffs scoped to the task and leave unrelated code and comments alone (removing a `TODO` you addressed is fine).
 - For scratch work longer than a couple of lines, use a scratch file (in the working directory if useful later, otherwise in the host's session scratch/artifact folder or an untracked temp directory outside git).
 - Check your outputs when in doubt, and visually inspect any images you produce.
 

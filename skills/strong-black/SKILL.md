@@ -46,4 +46,4 @@ Black strictly enforces line length (88 characters). When an inline comment, tup
 5. You may occasionally inline temporary variables if this helps with awkwardly formatted code, but ONLY if this is helping black.
 6. Avoid `# fmt: off`: Reserve for rare tabular data or matrices where vertical columns matter.
 7. Keep logic intact: Change layout, comment position, and spacing only. Leave control flow, logic, and variables unchanged.
-8. Re-run black: Always re-run black after editing to verify it leaves the file untouched.
+8. Always re-run black after editing to verify it leaves the file untouched.

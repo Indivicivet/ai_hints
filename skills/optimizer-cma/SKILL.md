@@ -16,7 +16,7 @@ Use the ask-tell interface instead of `cma.fmin`, always evaluate the initial po
 3. Inspect `es.stop()`. It returns a dictionary of active stopping conditions. Check whether the run ended due to target fitness (`ftarget`), convergence tolerances (`tolx`, `tolfun`), or budget exhaustion (`maxevals`).
 4. Restore the best evaluated configuration when done, not the final state. Use `es.result.xbest` by default because it respects boundary rankings and noise re-evaluations. Only track best candidates manually if evaluations produce auxiliary side-effects (e.g. saving model weights, calibration matrices, or plots) that `cma` cannot record, or if fallback penalty scores could cause `xbest` to point to an aborted evaluation.
 5. Use `bounds` in options where clipping is needed.
-6. When parameter ranges differ across dimensions, set dimension-wise standard deviations in `CMA_stds` (e.g. 10%–30% of range or $(ub-lb)/6$) and keep `sigma0=1.0`. Only scale `sigma0` globally for warm-start shrinkage.
+6. When parameter ranges differ across dimensions, set dimension-wise standard deviations in `CMA_stds` (e.g. 10%-30% of range or $(ub-lb)/6$) and keep `sigma0=1.0`. Only scale `sigma0` globally for warm-start shrinkage.
 7. Avoid the upstream $N=1$ bug: Python `cma` can raise `IndexError`/`ValueError` inside `DiagonalDecoding` on 1D arrays. If optimizing a single variable, pad `x0`, `bounds`, and `CMA_stds` with an inactive dummy parameter and slice it off when evaluating.
 
 ## Advanced usage
