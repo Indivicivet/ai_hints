@@ -17,4 +17,4 @@ Decide what the user should see first and do next. Spend the most space on these
 - Put auxiliary information such as units beside the corresponding value, and a control beside the result it changes. Do not add extra linebreaks or paragraphs for items that logically live on one line.
 - Reserve extended prose for non-obvious details or caveats that materially change interpretation (e.g. "This data has not been reviewed, so may be incorrect", "This includes <subcategory>, see <link> for <specific case>"), placed beside the affected result.
 - Expose a useful control for every primary task by default.
-- If color can be used to meaningfully represent things such as categories, high / low values, do so and do so consistency across the interface.
+- If color can be used to meaningfully represent things such as categories, high / low values, do so consistently across the interface.
