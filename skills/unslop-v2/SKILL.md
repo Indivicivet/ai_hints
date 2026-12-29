@@ -33,7 +33,7 @@ Removing patterns is only half the job. Flat, voiceless prose still reads like a
 
 ## Word-level tells to avoid
 
-- Always ending `'s`. For example, rather than the bad "fails the build", say "will fail the build", etc.
+- Always ending `-s`. For example, rather than the bad "fails the build", say "will fail the build", etc.
 - Fancy ways to say "is" or "has": Replace "serves as", "stands as", "boasts" with "is" or "has".
 - Inflated synonyms and filler phrases:
   - "utilize" -> "use"
