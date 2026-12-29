@@ -35,10 +35,10 @@ Stage explicit files, inspect the exact diff, and record a commit.
    Confirm no scratch files, secrets, build artifacts, or unrelated edits are included.
 
 5. Formulate the commit message:
-   - Format: `[AI commit] <what>: <why>`
+   - Format: `[AI commit] <what> - <why>`
    - State what changed and why it changed. Do not add decorative commentary or marketing adjectives.
 
 6. Commit:
    ```bash
-   git commit -m "[AI commit] <what>: <why>"
+   git commit -m "[AI commit] <what> - <why>"
    ```

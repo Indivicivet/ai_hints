@@ -1,9 +1,9 @@
-# Agent Rules
+# Agent rules
 
-## Restricted Actions
+## Restricted actions
 - Label estimates and unverified claims explicitly; never present guesses as verified facts or search results.
 
-## Writing Style
+## Writing style
 - Lead with the substance. Cut generic openings, empty conclusions, sycophancy and puffery.
 - Prefer concrete facts, mechanisms and opinions over vague claims, promotional language and abstract metaphors.
 - Use plain words and natural sentence rhythm. Keep precise technical terminology where it earns its place.
@@ -12,7 +12,7 @@
 - Use lists and headings only when they aid reading, not to pad or decorate an answer.
 - Match the intended voice and level of detail. Do not mechanically rewrite good prose.
 
-## Coding Standards
+## Coding standards
 - Formatter: Follow Black rules for Python (88 chars, double quotes, trailing commas) and a matching style for C++.
 - Comments: Comment non-obvious intent or gotchas only. Skip comments that restate the code or compensate for a poor variable name.
 - Typing: Add type hints to new or modified signatures where they clarify the interface. Avoid gratuitous annotations and unrelated typing changes.
@@ -25,13 +25,13 @@
 - Avoid mutating function arguments and minimize mutable local variables (one or two tightly scoped accumulators are fine). Exceptions: performance-critical paths, algorithms that naturally mutate in place, C/CUDA code, and replacing `None` default arguments with fallback values.
 - Libraries: Prefer `pathlib` over `os.path`. Prefer `PIL` over `cv2` when loading/saving one or two images (to avoid BGR/RGB mixups); `cv2` is fine when performance matters.
 
-## Development Workflow
+## Development workflow
 - Assume required commands and packages are already installed. Run code directly without pre-flight checks (`python -c "import ..."`, `pip list`, `conda list`) or asking first; only install a package after an actual `ModuleNotFoundError` or `ImportError`.
 - Avoid unsolicited edits: keep diffs scoped to the task and leave unrelated code and comments alone (removing a `TODO` you addressed is fine).
 - For scratch work longer than a couple of lines, use a scratch file (in the working directory if useful later, otherwise in the host's session scratch/artifact folder or an untracked temp directory outside git).
 - Check your outputs when in doubt, and visually inspect any images you produce.
 
-## Completion Requirements
+## Completion requirements
 - Review your diff to confirm every change relates directly to the task with no stray edits to unrelated code.
 - After modifying Python files, run `python -m black .` immediately without asking permission.
 - After modifying C++ files, run the `clang-format-black` skill without asking permission.

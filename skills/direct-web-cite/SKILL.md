@@ -3,11 +3,11 @@ name: direct-web-cite
 description: Extract and verify verbatim quotes from live web pages, generating unmanipulated HTML citation cards. Use when asked to cite live sources, prove factual claims with direct page quotes, or verify web findings.
 ---
 
-# Direct Web Cite
+# Direct web cite
 
 Verify live web quotations and generate an unmanipulated HTML artifact for review.
 
-## Critical rule: Zero agent manipulation
+## Critical rule: zero agent manipulation
 
 The agent **MUST NOT** edit, forge, or re-type the output of `cite.py`.
 - The user inspects artifacts directly and will see any discrepancy between what the script found on the live web page and what the agent reported.
@@ -45,8 +45,8 @@ The agent **MUST NOT** edit, forge, or re-type the output of `cite.py`.
    *(Or pipe via standard input using `Get-Content ... | python <path-to-skill-dir>/scripts/cite.py --output ...`)*
 
 3. Check the exit status:
-   - **Exit code 0**: All quotes were successfully found and extracted.
-   - **Exit code 1**: One or more quotes were not found or failed bounds checks. The HTML artifact is still written with explicit red warning cards for missing/hallucinated quotes. Acknowledge the failed quotes honestly to the user.
+   - Exit code 0: All quotes were successfully found and extracted.
+   - Exit code 1: One or more quotes were not found or failed bounds checks. The HTML artifact is still written with explicit red warning cards for missing/hallucinated quotes. Acknowledge the failed quotes honestly to the user.
 
 4. Present to user:
    Link to the generated `citations.html` file, or embed it inline if the host supports `<agent-embed>`:

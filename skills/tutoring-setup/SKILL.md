@@ -27,7 +27,7 @@ Create three files in the target study folder. Include a note at the top of each
 2. `user_progress.md`:
    - Start with a `## User background and preferences` section to record relevant prior knowledge, mathematical maturity, analogies that work, and preferences as they emerge during tutoring.
    - Follow with a `## Progress checklist` broken down to sub-section granularity. Every item must use three sequential checkboxes (`started`, `understood`, `reviewed`) and a trailing single-sentence note (with date when updated):
-     `- 2.1 Vector spaces | started: [ ] | understood: [ ] | reviewed: [ ] — `
+     `- 2.1 Vector spaces | started: [ ] | understood: [ ] | reviewed: [ ] - `
 3. `agent_details.md` (or `agent_details/chXX.md` per chapter if the chapters are massive): Live working document for the agent. Store the reference digest (definitions, theorems, numbering), critiques of the author's exposition, extra motivation and examples, curated questions/exercises with solution sketches, and ideas for visual/interactive aids.
 
 Once the files are initialized, switch to the `tutoring` skill to begin teaching from the first section (or wherever the user chooses).

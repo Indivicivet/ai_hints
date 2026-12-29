@@ -3,7 +3,7 @@ name: clang-format-black
 description: Format C, C++, C#, Java, JavaScript, JSON, or Proto files using clang-format with black-esque style. Use after modifying C/C++ files or when formatting C-family code.
 ---
 
-# Clang Format
+# Clang format
 
 Format code files matching clang-format supported languages (C/C++, Java, JavaScript, C#, Proto, JSON) across any project using this skill's bundled [.clang-format](./.clang-format).
 

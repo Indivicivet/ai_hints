@@ -9,14 +9,14 @@ Configuring and authenticating the Atlassian Remote MCP server (`https://mcp.atl
 
 ## Required configuration
 
-1. **Append `?tools=all` to the URL**:
+1. Append `?tools=all` to the URL:
    The default URL hides Bitbucket and uses a discovery catalog that returns empty results. You must configure the URL with `?tools=all`:
    ```text
    https://mcp.atlassian.com/v2/mcp?tools=all
    ```
    This exposes all 34 tools directly.
 
-2. **Required headers**:
+2. Required headers:
    The server returns `406 Not Acceptable` without SSE streaming headers. `mcp_config.json` must include:
    ```json
    "headers": {

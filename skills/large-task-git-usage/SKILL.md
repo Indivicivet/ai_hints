@@ -51,7 +51,7 @@ Examples:
      git diff --staged
      ```
      ```bash
-     git commit -m "[AI commit <optional tag>]: <what> - <why>"
+     git commit -m "[AI commit <optional tag>] <what> - <why>"
      ```
 
 3. If an approach fails:

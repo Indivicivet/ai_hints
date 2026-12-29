@@ -13,7 +13,7 @@ Keep the working files in sync whenever there is a new development (finishing or
 
 1. `user_progress.md`:
    - Update `## User background and preferences` on the fly as you learn what fields, notation, or prerequisites the user already knows or lacks.
-   - Update `## Progress checklist` items (`- <section> | started: [ ] | understood: [ ] | reviewed: [ ] — <1-sentence note with date>`):
+   - Update `## Progress checklist` items (`- <section> | started: [ ] | understood: [ ] | reviewed: [ ] - <1-sentence note with date>`):
      - Check `started: [x]` when pre-briefing or discussing a section.
      - Check `understood: [x]` when the user is happy to move on or cleanly answers a problem on it. Use the 1-sentence note to record the actual depth (e.g., `(2026-10-26) Followed proof and solved Ex 2.4` vs `(2026-10-26) Read only, skipped exercises; shaky on boundary case`).
      - Check `reviewed: [x]` only when returning to the section in a later session, review pass, or later chapter recap.
