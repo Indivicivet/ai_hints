@@ -17,6 +17,7 @@
 - Comments: Comment non-obvious intent or gotchas only. Skip comments that restate the code or compensate for a poor variable name.
 - Typing: Add type hints to new or modified signatures where they clarify the interface. Avoid gratuitous annotations and unrelated typing changes.
 - Inline single-use variables unless separating them aids debugging or makes the purpose much clearer.
+- Keep call chains flat: avoid single-caller wrappers, pass-through adapters, and speculative abstractions.
 - NEVER create redundant aliases (`alias = canonical_fn`), fallback adapters, `hasattr` sniffing, or dual-lookup dicts (`kwargs.get("new", kwargs.get("old"))`) for "backwards compatibility". Pick one canonical name, keep the interface strict, and update every caller directly. If changing an external public API, notify the user instead of shim-wrapping it.
 - Do not accept multiple string aliases for the same procedural parameter; pick one clear string (or sentinel `object()`) and stick with it. Short CLI flags or external library conveniences are fine.
 - NEVER add "legacy helper functions" outside a public API, and delete existing ones during tidyups.
