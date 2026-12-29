@@ -28,8 +28,8 @@ Removing patterns is only half the job. Flat, voiceless prose still reads like a
 - Cut puffery, e.g. "pivotal moment", "testament to", "evolving landscape", "setting the stage for", "indelible mark", "deeply rooted". State what happened.
 - Avoid promotional adjectives. e.g. cut "nestled", "vibrant", "breathtaking", "groundbreaking", "renowned", "stunning", "compelling", "seamless", "robust". Use neutral, specific descriptions, unless something really out of the ordinary happened.
 - Cut tacked-on participles like ", highlighting...", ", ensuring...", ", reflecting...", ", showcasing...", ", fostering...". Delete the clause / state the concrete effect in its own sentence.
-- Cut phrases like "the database stays close at hand", "SQL you can read", or "types that follow your schema". State the semantic meaning explicitly instead -- "`.toSQL()` returns the query string", "renaming a column will fail the build". If a sentence could appear unchanged in another project's docs, cut it.
 - Ask what the sentence tells the reader to do or know, then write that. If you can't restate it as a concrete instruction, fact, or number, cut it. If the sentence could appear unchanged in another project's docs, it says nothing about this one. Cut it.
+- Cut phrases like "the database stays close at hand", "SQL you can read", or "types that follow your schema". State the semantic meaning explicitly instead -- "`.toSQL()` returns the query string", "renaming a column will fail the build".
 
 ## Word-level tells to avoid
 
