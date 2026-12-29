@@ -28,7 +28,7 @@ Run the helper script:
 python claude_setup.py
 ```
 
-This will symlink the entire `~./claude/skills` folder to this repo, and set up or append `@/path/to/rules/AGENTS.md` in `~/.claude/CLAUDE.md`.
+This will symlink the entire `~/.claude/skills` folder to this repo, and set up or append `@/path/to/rules/AGENTS.md` in `~/.claude/CLAUDE.md`.
 
 Note: Claude Chat / Cowork run in Anthropic cloud. You can manually upload skills in the app but must do this one at a time.
 
@@ -37,7 +37,7 @@ Alternatively, if you have other Claude skills, you can run:
 python claude_setup.py --individual
 ```
 This will symlink/junction each skill individually into `~/.claude/skills/<skill-name>` instead.
-IMPORTANT： This means you must re-run the script whenever new skills are added.
+IMPORTANT: This means you must re-run the script whenever new skills are added.
 
 ### Codex
 
@@ -56,6 +56,7 @@ Skills developed based on workflow, desired assumptions etc -- typically using G
 
 ### General
 
+- [avoid-those-mistakes](./skills/avoid-those-mistakes/SKILL.md): Diagnose agent mistakes or flawed prompt/skill guidance and update governing skills or AGENTS.md.
 - [bro-rethink](./skills/bro-rethink/SKILL.md): Stop and re-evaluate when thinking was lazy, ungrounded, or superficial.
 - [concise](./skills/concise/SKILL.md): Cut filler, omit preamble, and compress output to bare essentials.
 - [competent-contractor](./skills/competent-contractor/SKILL.md): Work autonomously with timed review windows at points of uncertainty or missing context.
@@ -66,7 +67,6 @@ Skills developed based on workflow, desired assumptions etc -- typically using G
 - [mathematical-audience](./skills/mathematical-audience/SKILL.md): Frame technical concepts for a mathematically experienced reader without assuming niche domain vocabulary.
 - [pitch-higher](./skills/pitch-higher/SKILL.md): Nudge the last explanation a step higher in assumed competence and density.
 - [pitch-lower](./skills/pitch-lower/SKILL.md): Nudge the last explanation a step lower in assumed background, unpacking jargon and steps.
-- [refine-from-feedback](./skills/refine-from-feedback/SKILL.md): Diagnose agent mistakes or flawed prompt/skill guidance and update governing skills or AGENTS.md.
 - [skill-writing](./skills/skill-writing/SKILL.md): Draft, review, or refine an agent skill with anti-slop and opinionated constraints.
 - [stem-split](./skills/stem-split/SKILL.md): Extract or combine `.wav` tracks from `.stem.m4a` files using `ffmpeg` with unity-gain `amix`.
 - [transcribe](./skills/transcribe/SKILL.md): Extract image text with optional kana reading/pronunciation (`ro`), translation (`tl`), and nuance explanation (`explain`).
