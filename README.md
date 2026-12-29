@@ -72,7 +72,7 @@ Skills developed based on workflow, desired assumptions etc -- typically using G
 - [transcribe](./skills/transcribe/SKILL.md): Extract image text with optional kana reading/pronunciation (`ro`), translation (`tl`), and nuance explanation (`explain`).
 - [tutoring](./skills/tutoring/SKILL.md): Interactive study companion alongside a textbook or course using `course_summary.md`, `user_progress.md`, and `agent_details.md`.
 - [tutoring-setup](./skills/tutoring-setup/SKILL.md): Ingest and digest learning material and initialize the study files (`course_summary.md`, `user_progress.md`, `agent_details.md`) for use with `tutoring`.
-- [unslop-v2](./skills/unslop-v2/SKILL.md): Deep editing pass to strip AI phrasing, structural tells, and bold/colon/dash habits while keeping direct human voice.
+- [unslop-v2](./skills/unslop-v2/SKILL.md): Editing pass to strip AI phrasing and structural tells while keeping direct human voice.
 - [visual-layout](./skills/visual-layout/SKILL.md): Give the main result and action visual priority, and cut labels that repeat context across GUIs, dashboards, and documents.
 
 ### Coding-specific

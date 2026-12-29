@@ -19,4 +19,4 @@ If the skill lacks an opinion that contradicts default LLM habits, it does not n
 2. Target specific model habits: Name the exact anti-pattern to stop and forbid it directly.
 3. Write sharp trigger descriptions: The description dictates when the skill loads. Name the exact cues, impulses, commands, or file patterns.
 4. Do not write tutorials. Do not explain entire systems that belong in a project README. If tempted, suggest writing a README instead.
-5. Apply the `unslop` skill.
+5. Apply the `unslop-v2` skill.
