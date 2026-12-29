@@ -30,5 +30,7 @@ When investigating an agent mistake or poor intervention:
 
 ## Refining rules and skills
 
+- Read `skill-writing` before editing or adding skill rules so additions stay concise and opinionated.
+- Prune or rewrite the flawed rule before appending new `NEVER` bullets, to avoid monotonic bloat in `AGENTS.md` or skills.
 - Negative constraints over vague goals: State strictly what the agent is forbidden from doing.
 - Good examples and tricks: Anchor on exact snippets or techniques that worked, rather than vague praise that can trigger unsolicited rewrites elsewhere.
