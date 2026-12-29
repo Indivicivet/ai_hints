@@ -1,20 +1,49 @@
 import argparse
 import difflib
 import html
+import http.client
 import json
 import re
+import ssl
 import sys
 import urllib.parse
 import urllib.request
+from pathlib import Path
+
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
-
-
-import ssl
+NEAR_EXACT_THRESHOLD = 0.92
+HINT_THRESHOLD = 0.55
+PUNCT_TRANSLATION = str.maketrans(
+    {
+        "\u2018": "'",
+        "\u2019": "'",
+        "\u201c": '"',
+        "\u201d": '"',
+        "\u2013": "-",
+        "\u2014": "-",
+        "\u00a0": " ",
+    }
+)
+UNSAFE_TAGS = {
+    "script",
+    "iframe",
+    "frame",
+    "frameset",
+    "object",
+    "embed",
+    "applet",
+    "base",
+    "noscript",
+}
+SAFE_URL_SCHEMES = {"http", "https", "mailto", ""}
+SAFE_DATA_IMAGE_RE = re.compile(r"^data:image/(png|jpeg|gif|webp|avif);base64,", re.I)
+DANGEROUS_CSS_RE = re.compile(r"(javascript\s*:|expression\s*\(|vbscript\s*:)", re.I)
+STYLE_CLOSE_RE = re.compile(r"</style", re.I)
 
 try:
     import certifi
@@ -53,6 +82,47 @@ def rewrite_css_urls(css_text: str, base_url: str) -> str:
     return url_pattern.sub(_replace, css_text)
 
 
+def is_safe_url(value: str) -> bool:
+    stripped = re.sub(r"[\x00-\x20]+", "", value).strip()
+    if not stripped or stripped.startswith("#"):
+        return True
+    if SAFE_DATA_IMAGE_RE.match(stripped):
+        return True
+    return urllib.parse.urlparse(stripped).scheme.lower() in SAFE_URL_SCHEMES
+
+
+def sanitize_css(css_text: str) -> str:
+    cleaned = DANGEROUS_CSS_RE.sub("", css_text)
+    return STYLE_CLOSE_RE.sub(r"<\/style", cleaned)
+
+
+def sanitize_html(container: Tag) -> None:
+    for tag in list(container.find_all(UNSAFE_TAGS)):
+        tag.decompose()
+    for tag in [container, *container.find_all(True)]:
+        for attr in list(tag.attrs):
+            attr_lower = attr.lower()
+            if attr_lower.startswith("on") or attr_lower in {"srcdoc", "formaction"}:
+                del tag[attr]
+                continue
+            val = tag[attr]
+            if attr_lower in {"href", "src", "xlink:href", "action"}:
+                if isinstance(val, str) and not is_safe_url(val):
+                    del tag[attr]
+            elif attr_lower == "srcset" and isinstance(val, str):
+                safe_parts = [
+                    part.strip()
+                    for part in val.split(",")
+                    if part.strip() and is_safe_url(part.strip().split()[0])
+                ]
+                if safe_parts:
+                    tag[attr] = ", ".join(safe_parts)
+                else:
+                    del tag[attr]
+            elif attr_lower == "style" and isinstance(val, str):
+                tag[attr] = sanitize_css(val)
+
+
 def extract_page_styles(soup: BeautifulSoup, base_url: str) -> list:
     style_elements = []
 
@@ -61,22 +131,28 @@ def extract_page_styles(soup: BeautifulSoup, base_url: str) -> list:
         if not rel:
             continue
         rel_list = [r.lower() for r in (rel if isinstance(rel, list) else [rel])]
-        if "stylesheet" in rel_list or "preload" in rel_list:
+        if "stylesheet" in rel_list or (
+            "preload" in rel_list and (link.get("as") or "").lower() == "style"
+        ):
             href = link.get("href")
             if href:
                 abs_href = urllib.parse.urljoin(base_url, href)
-                as_attr = f' as="{link.get("as")}"' if link.get("as") else ""
+                if urllib.parse.urlparse(abs_href).scheme.lower() not in {
+                    "http",
+                    "https",
+                }:
+                    continue
                 crossorigin = (
                     ' crossorigin="anonymous"' if link.get("crossorigin") else ""
                 )
                 style_elements.append(
-                    f'<link rel="stylesheet" href="{html.escape(abs_href)}"{as_attr}{crossorigin}>'
+                    f'<link rel="stylesheet" href="{html.escape(abs_href)}"{crossorigin}>'
                 )
 
     for style in soup.find_all("style"):
         css_content = style.string or style.get_text() or ""
         if css_content.strip():
-            fixed_css = rewrite_css_urls(css_content, base_url)
+            fixed_css = sanitize_css(rewrite_css_urls(css_content, base_url))
             style_elements.append(f"<style>\n{fixed_css}\n</style>")
 
     return style_elements
@@ -129,54 +205,107 @@ def build_text_index(container: Tag):
     return "".join(full_text_parts), text_spans
 
 
-def find_substring_span(full_text: str, query: str):
+def build_normalized_index(full_text: str) -> tuple[str, list[int], list[int]]:
+    norm_chars: list[str] = []
+    raw_starts: list[int] = []
+    raw_ends: list[int] = []
+    for m in re.finditer(r"\S+|\s+", full_text):
+        token = m.group(0)
+        if token.isspace():
+            if norm_chars:
+                norm_chars.append(" ")
+                raw_starts.append(m.start())
+                raw_ends.append(m.end())
+        else:
+            for idx, ch in enumerate(token):
+                norm_chars.append(ch)
+                raw_starts.append(m.start() + idx)
+                raw_ends.append(m.start() + idx + 1)
+    if norm_chars and norm_chars[-1] == " ":
+        norm_chars.pop()
+        raw_starts.pop()
+        raw_ends.pop()
+    return "".join(norm_chars), raw_starts, raw_ends
+
+
+def match_quote_span(
+    full_text: str, query: str
+) -> tuple[tuple[int, int, str] | None, str | None, float]:
     norm_query = normalize_whitespace(query)
     if not norm_query:
-        return None
+        return None, None, 0.0
 
     # Step 1: Direct substring search
     idx = full_text.find(query)
     if idx != -1:
-        return (idx, idx + len(query), query)
+        return (idx, idx + len(query), query), None, 1.0
 
-    # Step 2: Whitespace-tolerant regex match
-    tokens = [re.escape(tok) for tok in norm_query.split(" ")]
-    pattern = r"\s+".join(tokens)
-    m = re.search(pattern, full_text, flags=re.IGNORECASE)
-    if m:
-        return (m.start(), m.end(), full_text[m.start() : m.end()])
+    # Step 2: Whitespace/case/punctuation-folded exact search
+    norm_full, raw_starts, raw_ends = build_normalized_index(full_text)
+    if not norm_full:
+        return None, None, 0.0
 
-    # Step 3: Fast anchor + local fuzzy search
-    words = sorted(
-        [w for w in re.findall(r"\w+", norm_query) if len(w) > 3],
-        key=len,
-        reverse=True,
+    q_fold = norm_query.translate(PUNCT_TRANSLATION).lower()
+    full_fold = norm_full.translate(PUNCT_TRANSLATION).lower()
+
+    fold_idx = full_fold.find(q_fold)
+    if fold_idx != -1:
+        r_start = raw_starts[fold_idx]
+        r_end = raw_ends[fold_idx + len(q_fold) - 1]
+        return (r_start, r_end, full_text[r_start:r_end]), None, 1.0
+
+    # Step 3: Two-threshold local fuzzy alignment (>= 0.92 accepts, >= 0.55 hints)
+    words = (
+        sorted(
+            [w for w in re.findall(r"\w+", q_fold) if len(w) > 3],
+            key=len,
+            reverse=True,
+        )
+        or q_fold.split()
     )
-    if not words:
-        words = norm_query.split()
 
-    anchor_word = words[0] if words else None
-    if anchor_word:
-        anchor_regex = re.compile(re.escape(anchor_word), re.IGNORECASE)
-        for anchor_m in anchor_regex.finditer(full_text):
+    best_ratio = 0.0
+    best_raw_span: tuple[int, int] | None = None
+    min_block = min(3, len(q_fold))
+
+    for anchor_word in words[:3]:
+        for anchor_m in re.finditer(re.escape(anchor_word), full_fold):
             mid = anchor_m.start()
-            win_start = max(0, mid - len(query) - 80)
-            win_end = min(len(full_text), mid + len(query) + 80)
-            candidate = full_text[win_start:win_end]
+            w_start = max(0, mid - len(q_fold) - 80)
+            w_end = min(len(full_fold), mid + len(q_fold) + 80)
+            cand_fold = full_fold[w_start:w_end]
 
-            matcher = difflib.SequenceMatcher(
-                None, norm_query.lower(), candidate.lower()
-            )
-            match_block = matcher.find_longest_match(
-                0, len(norm_query), 0, len(candidate)
-            )
-            if match_block.size >= int(len(norm_query) * 0.75):
-                start_c = win_start + match_block.b
-                end_c = start_c + len(norm_query)
-                matched_slice = full_text[start_c : min(len(full_text), end_c + 20)]
-                return (start_c, min(len(full_text), end_c), matched_slice)
+            blocks = [
+                b
+                for b in difflib.SequenceMatcher(
+                    None, q_fold, cand_fold, autojunk=False
+                ).get_matching_blocks()
+                if b.size >= min_block
+            ]
+            if not blocks:
+                continue
 
-    return None
+            b_first = blocks[0].b
+            b_last = blocks[-1].b + blocks[-1].size
+            ratio = difflib.SequenceMatcher(
+                None, q_fold, cand_fold[b_first:b_last], autojunk=False
+            ).ratio()
+            if ratio > best_ratio:
+                best_ratio = ratio
+                best_raw_span = (
+                    raw_starts[w_start + b_first],
+                    raw_ends[w_start + b_last - 1],
+                )
+
+    if best_raw_span and best_ratio >= NEAR_EXACT_THRESHOLD:
+        r_start, r_end = best_raw_span
+        return (r_start, r_end, full_text[r_start:r_end]), None, best_ratio
+
+    if best_raw_span and best_ratio >= HINT_THRESHOLD:
+        r_start, r_end = best_raw_span
+        return None, normalize_whitespace(full_text[r_start:r_end]), best_ratio
+
+    return None, None, best_ratio
 
 
 def find_all_occurrences(full_text: str, query: str):
@@ -289,16 +418,28 @@ def process_citation(item: dict, soup: BeautifulSoup, base_url: str):
     end_phrase = item.get("end", "").strip()
 
     full_text, text_spans = build_text_index(soup.body or soup)
+    if not text_spans:
+        return {
+            "status": "missing",
+            "error": "Page has no visible text",
+            "quotes": quotes,
+            "url": base_url,
+        }
 
     matched_ranges = []
     matched_quotes = []
 
     for q in quotes:
-        q_match = find_substring_span(full_text, q)
+        q_match, closest_hint, ratio = match_quote_span(full_text, q)
         if not q_match:
+            hint_msg = (
+                f' Closest text on page ({ratio:.0%} match): "{closest_hint}"'
+                if closest_hint
+                else ""
+            )
             return {
                 "status": "missing",
-                "error": f'Quote not found on page: "{q}"',
+                "error": f'Quote not found on page: "{q}".{hint_msg}',
                 "quotes": quotes,
                 "url": base_url,
             }
@@ -343,6 +484,7 @@ def process_citation(item: dict, soup: BeautifulSoup, base_url: str):
 
     wrap_text_spans_with_marks(soup, text_spans, matched_ranges)
     resolve_relative_urls(lca, base_url)
+    sanitize_html(lca)
 
     return {
         "status": "found",
@@ -441,8 +583,7 @@ def main():
     args = parser.parse_args()
 
     if args.input_file:
-        with open(args.input_file, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        data = json.loads(Path(args.input_file).read_text(encoding="utf-8"))
     else:
         data = json.load(sys.stdin)
 
@@ -482,7 +623,7 @@ def main():
             results.append(res)
             if res["status"] != "found":
                 has_failure = True
-        except Exception as e:
+        except (OSError, http.client.HTTPException, ValueError) as e:
             results.append(
                 {
                     "status": "missing",
@@ -493,9 +634,9 @@ def main():
             )
             has_failure = True
 
-    rendered_html = render_html_page(results, page_styles)
-    with open(args.output, "w", encoding="utf-8") as f:
-        f.write(rendered_html)
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(render_html_page(results, page_styles), encoding="utf-8")
 
     if has_failure:
         sys.stderr.write(
