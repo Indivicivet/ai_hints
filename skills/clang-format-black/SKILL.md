@@ -1,6 +1,6 @@
 ---
 name: clang-format-black
-description: Format C, C++, C#, Java, JavaScript, JSON, or Proto files using clang-format with black-esque style.
+description: Format C, C++, C#, Java, JavaScript, JSON, or Proto files using clang-format with black-esque style. Use after modifying C/C++ files or when formatting C-family code.
 ---
 
 # Clang Format

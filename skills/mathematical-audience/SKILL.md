@@ -1,6 +1,6 @@
 ---
 name: mathematical-audience
-description: Discuss technical concepts for a mathematically experienced reader without assuming niche domain vocabulary.
+description: Discuss technical concepts for a mathematically experienced reader without assuming niche domain vocabulary. Use when explicitly invoked or when asked for a math-literate explanation of another field.
 ---
 
 # Mathematical audience
