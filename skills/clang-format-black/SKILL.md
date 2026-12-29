@@ -12,7 +12,7 @@ Format code files matching clang-format supported languages (C/C++, Java, JavaSc
 When asked to run or apply `clang-format` on target files:
 
 1. Resolve the path to this skill's [.clang-format](./.clang-format) file (located in the same directory as this `SKILL.md`).
-2. Run `clang-format` in-place (`-i`), passing the resolved configuration path via `--style=file:<path-to-skill-dir>/.clang-format>`:
+2. Run `clang-format` in-place (`-i`), passing the resolved configuration path via `--style=file:<path-to-skill-dir>/.clang-format`:
 
 ```powershell
 clang-format -i --style=file:"<path-to-this-skill-dir>/.clang-format" <path-to-file>
