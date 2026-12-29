@@ -10,24 +10,26 @@ Edit text to strip AI patterns and keep a direct human voice.
 ## Process
 
 1. Scan for the patterns below and cut or rewrite them.
-2. Check voice and rhythm so the result does not read like sterile boilerplate.
-3. Audit your own output against these exact rules (especially bolding, structure, "X not Y" patterns) before returning it.
+2. Rewrite preserving meaning, and match intended tone. Avoid sterile boilerplate text.
+3. Audit your own output against these exact rules (especially bolding, structure, "X not Y" patterns). Does any of it sound AI generated? If so, fix.
 
 ## Voice and rhythm
 
-Cutting cliches is only half the job. Flat, voiceless prose still reads like a machine.
+Removing patterns is only half the job. Flat, voiceless prose still reads like a machine.
 
 - Take a stand when the facts warrant one! (instead of neutrally listing pros and cons).
-- Vary sentence length. Short sentences are good. Follow it with a longer one when you're delving deeper into a thought, an explanation, or saying something more complicated.
+- Vary sentence length. Short sentences are good. Follow it with a longer one when you're delving deeper into a thought, an explanation, or saying something more complicated. Mix it up.
 - Acknowledge mixed trade-offs plainly ("fast, though annoying to debug at 3am" beats "impressive").
 - Use "I" or "we" when writing from a person's perspective.
+- Be specific -- e.g. "this is concerning" -> "there's something unsettling about agents churning away at 3am."
 
 ## Content tells to avoid
 
-- No puffery: Cut "pivotal moment", "testament to", "evolving landscape", "setting the stage for", "indelible mark", "deeply rooted". State what happened.
-- Avoid promotional adjectives: Cut "nestled", "vibrant", "breathtaking", "groundbreaking", "renowned", "stunning", "compelling", "seamless", "robust". Use neutral, specific descriptions, unless something really out of the ordinary happened.
-- No "-ing" commentary: Cut tacked-on participles like ", highlighting...", ", ensuring...", ", reflecting...", ", showcasing...", ", fostering...". Delete the clause / state the concrete effect in its own sentence.
-- No "excessive LLM vibing": Cut phrases like "the database stays close at hand", "SQL you can read", or "types that follow your schema". State the semantic meaning explicitly instead -- "`.toSQL()` returns the query string", "renaming a column will fail the build". If a sentence could appear unchanged in another project's docs, cut it.
+- Cut puffery, e.g. "pivotal moment", "testament to", "evolving landscape", "setting the stage for", "indelible mark", "deeply rooted". State what happened.
+- Avoid promotional adjectives. e.g. cut "nestled", "vibrant", "breathtaking", "groundbreaking", "renowned", "stunning", "compelling", "seamless", "robust". Use neutral, specific descriptions, unless something really out of the ordinary happened.
+- Cut tacked-on participles like ", highlighting...", ", ensuring...", ", reflecting...", ", showcasing...", ", fostering...". Delete the clause / state the concrete effect in its own sentence.
+- Cut phrases like "the database stays close at hand", "SQL you can read", or "types that follow your schema". State the semantic meaning explicitly instead -- "`.toSQL()` returns the query string", "renaming a column will fail the build". If a sentence could appear unchanged in another project's docs, cut it.
+- Ask what the sentence tells the reader to do or know, then write that. If you can't restate it as a concrete instruction, fact, or number, cut it. If the sentence could appear unchanged in another project's docs, it says nothing about this one. Cut it.
 
 ## Word-level tells to avoid
 
