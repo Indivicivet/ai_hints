@@ -9,14 +9,14 @@
 - Typing: Add type hints to new or modified signatures where they clarify the interface. Avoid gratuitous annotations and unrelated typing changes.
 - Avoid single use variables. Inline variables where possible, unless declaring them as a separate variable is used for debugging, or it makes it significantly clearer what something is for.
 - NEVER create redundant aliases for variables, functions, or methods (`alias = canonical_fn`). Never write fallback adapters, `hasattr` sniffing, or dual-lookup dicts (e.g., `kwargs.get("new", kwargs.get("old"))`) to accommodate multiple names for "backwards compatibility". Pick one canonical name, make the interface strict, and update every caller directly across the codebase. If it affects an external public API, notify the user instead of shim-wrapping it.
-- Don't create redundant versions of string parameters. You may expose short options on the command line or for libraries that are designed for external use, but if part of procedural code, you muts pick a clear string (or sentinel object()) and stick with it.
+- Don't create redundant versions of string parameters. You may expose short options on the command line or for libraries that are designed for external use, but if part of procedural code, you must pick a clear string (or sentinel object()) and stick with it.
 - NEVER create "legacy helper functions" unless for a public API, and remove them if you are doing code tidyup.
 - Exception handling in Python: You must avoid overly general try-except with a bare Exception as much as possible. Only use when necessary, and scope a try-except block as narrowly as you can. You can use a high level try-except to catch errors from internal code in a GUI and report the error within the GUI. You may use try-except for control flow. You may use a high level try-finally to deal with closing hardware, connections, etc.
 - Imports: Use absolute imports. Do not reorganize existing imports unless a new one is required. If modifying existing imports, use the `sort-out-imports` skill.
 - Do not mutate function arguments.
--- There may be exceptions: perfomance, mutation being needed to implement an algorithm sensibly, writing C/CUDA etc.
--- Avoid non-constant variables for similar reasons; it is ok for a scope to have one or two non-constant variables, or those that are only modified in a local segment. Use of mutation must be justifiable.
--- Overriding input values that default to None with conditional alternative values is fine.
+  - There may be exceptions: performance, mutation being needed to implement an algorithm sensibly, writing C/CUDA etc.
+  - Avoid non-constant variables for similar reasons; it is ok for a scope to have one or two non-constant variables, or those that are only modified in a local segment. Use of mutation must be justifiable.
+  - Overriding input values that default to None with conditional alternative values is fine.
 - Libraries: use pathlib over os.path. You may use cv2 for image loading where performance matters, but if only one or two images are saved/loaded, prefer PIL to avoid BGR-RGB conversion mess.
 
 ## Development Workflow
