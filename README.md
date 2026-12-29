@@ -95,7 +95,6 @@ Engineering principles and discipline adapted from [pstack](https://github.com/c
 - [principle-fix-root-causes](./skills/principle-fix-root-causes/SKILL.md): Trace bugs to root cause; no symptom-guard band-aids. (essentially unmodified)
 - [principle-laziness-protocol](./skills/principle-laziness-protocol/SKILL.md): Minimal diffs, consolidated decisions, and deletion over addition. (Diverged: call-hierarchy and pass-through rules folded into `rules/AGENTS.md`, sentence-case heading)
 - [principle-minimize-reader-load](./skills/principle-minimize-reader-load/SKILL.md): Interface compression and reduced mutable state. (Diverged: single-caller wrapper and pass-through layer rules folded into `rules/AGENTS.md`, sentence-case heading)
-- [unslop](./skills/unslop/SKILL.md): Detailed editing checklist, used when explicitly asked to unslop further. (Diverged: adapted rules around bolding, colons, em dashes, shorthand like e.g./i.e., and streamlined guidelines)
 
 ### Matt Pocock Skills
 
