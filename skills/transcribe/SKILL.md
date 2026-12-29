@@ -11,9 +11,9 @@ Read text from images like screenshots, scans, photos, or manga. If presented wi
 
 Check the words right after `/transcribe` or in the user's prompt:
 
-- `ro` or `romanize` or `reading` or `pronunciation`: Add pronunciation. Pinyin with tones for Chinese. For Japanese, use hiragana (or katakana) as appropriate, do NOT romanize unless explicitly overriden by the user. For other languages use the Latin alphabet.
+- `ro` or `romanize` or `reading` or `pronunciation`: Add pronunciation. Pinyin with tones for Chinese. For Japanese, use hiragana (or katakana) as appropriate, do NOT romanize unless explicitly overridden by the user. For other languages use the Latin alphabet.
 - `tl` or `translate`: Add English translation.
-- `ex` or `explain`: Pick the hardest one or two parts of the text (slang, tricky grammar, polysemy, rare reading) and explain why it means what it means here.`
+- `ex` or `explain`: Pick the hardest one or two parts of the text (slang, tricky grammar, polysemy, rare reading) and explain why it means what it means here.
 - `all`: Do all of the above, if applicable.
 
 Arguments combine in any order, like `/transcribe ro tl` or `/transcribe tl explain`.
@@ -29,8 +29,8 @@ Arguments combine in any order, like `/transcribe ro tl` or `/transcribe tl expl
 
 [Original text]
 
-<!-- Only include if romanize was passed -->
-[Romanized text]
+<!-- Only include if ro / pronunciation was requested -->
+[Pronunciation / reading]
 
 <!-- Only include if translate was passed -->
 [English translation]
