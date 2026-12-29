@@ -33,11 +33,12 @@ Examples:
 
 ## Workflow
 
-1. Check current status and create the task branch:
+1. Check current status and branch name (including inside git worktrees):
    ```bash
    git status -s
-   git checkout -b <branch-name>
+   git branch --show-current
    ```
+   Even inside an ad-hoc git worktree, verify the branch name follows the `/<agent-name>/` hierarchy above for this task. Only stay on the current branch if it already matches that schema; if on `main`, detached `HEAD`, or a random throwaway worktree branch, create and switch to a properly named agent branch (`git checkout -b <branch-name>`).
 
   When checking status you should flag to the user if they have uncommitted changes that could get overridden by later git usage, especially if you don't recognise them. If you KNOW they are your changes you can bring them with you and commit them on your branch.
 
@@ -50,6 +51,7 @@ Examples:
      ```bash
      git diff --staged
      ```
+   - Commit:
      ```bash
      git commit -m "[AI commit <optional tag>] <what> - <why>"
      ```
