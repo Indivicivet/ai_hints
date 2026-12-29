@@ -48,6 +48,6 @@ When making direct JSON-RPC calls over HTTP/SSE instead of client native tool di
 ## Handling expired tokens (401 Unauthorized)
 
 When an MCP call fails with `401 {"error": "invalid_token"}`:
-1. Run `python -u c:\personal_repos\ai_hints\skills\atlassian-mcp-setup\scripts\authenticate.py`.
+1. Run `python -u <atlassian-mcp-setup_directory>/scripts/authenticate.py`.
 2. Print the output authorization URL in chat immediately as a clickable link.
 3. Resume the query once the task finishes and writes the fresh token to `mcp_config.json`.
