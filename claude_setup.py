@@ -34,8 +34,16 @@ def link(src: Path, dest: Path) -> None:
     elif dest.exists():
         dest.unlink()
 
-    dest.symlink_to(src, target_is_directory=True)
-    print(f"Linked {src.name} -> {dest}")
+    try:
+        dest.symlink_to(src, target_is_directory=True)
+        print(f"Linked {src.name} -> {dest}")
+    except OSError:
+        if sys.platform != "win32":
+            raise
+        import _winapi
+
+        _winapi.CreateJunction(str(src), str(dest))
+        print(f"Junctioned {src.name} -> {dest}")
 
 
 claude_dir.mkdir(parents=True, exist_ok=True)
