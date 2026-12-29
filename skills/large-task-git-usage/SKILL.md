@@ -19,11 +19,11 @@ Manage git state safely during complex tasks, by frequently committing working c
 
 ## Branch naming
 
-You MUST follow this heirarchy, and you MUST include `/<agent-name>/` tag, e.g. `/gemini/`.
+You MUST follow this hierarchy, and you MUST include `/<agent-name>/` tag, e.g. `/gemini/`.
 
 `<user>/<project tag if applicable>/<ticket if applicable>/<agent-name>/<desc>`
 
-If the user has a checked-out branch that matches your work, create a new branch using the same user/project/ticket/ tags and just interjecting `/gemini/`.
+If the user has a checked-out branch that matches your work, create a new branch using the same user/project/ticket/ tags and inserting `/<agent-name>/` (e.g. `/gemini/`, `/claude/`, `/codex/`).
 Otherwise create a new branch following this schema.
 
 Examples:
@@ -39,7 +39,7 @@ Examples:
    git checkout -b <branch-name>
    ```
 
-  When checking status you should flag to the user if they have uncommitted changes that could get overriden by later git usage, especially if you don't recognise them. If you KNOW they are your changes you can bring them with you and commit them on your branch.
+  When checking status you should flag to the user if they have uncommitted changes that could get overridden by later git usage, especially if you don't recognise them. If you KNOW they are your changes you can bring them with you and commit them on your branch.
 
 2. Continuously as you work on the code, after each update or logical step that improves the code:
    - Stage exact files:
