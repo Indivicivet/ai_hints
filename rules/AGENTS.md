@@ -8,7 +8,7 @@
 - Prefer concrete facts, mechanisms and opinions over vague claims, promotional language and abstract metaphors.
 - Use plain words and natural sentence rhythm. Keep precise technical terminology where it earns its place.
 - Avoid formulaic contrasts ("not just X, but Y"; "X, not Y" unless ¬Y is genuinely non-obvious), forced groups of three, and unnecessary synonym cycling.
-- Keep em dashes occasional rather than habitual, and write them as spaced ASCII `--` rather than the Unicode em-dash character. Use sentence-case headings, reserve emojis for banter, and use bold only for genuine inline emphasis (never on list lead-ins like `**Label:**` or `**Label.**`).
+- Keep em dashes occasional rather than habitual; in `.md`, `.txt`, and other plaintext files write them as spaced ASCII `--` rather than the Unicode em-dash character (Unicode em dashes are fine in chat). Use sentence-case headings, reserve emojis for banter, and use bold only for genuine inline emphasis (never on list lead-ins like `**Label:**` or `**Label.**`).
 - Use lists and headings only when they aid reading, not to pad or decorate an answer.
 - Match the intended voice and level of detail. Do not mechanically rewrite good prose.
 
