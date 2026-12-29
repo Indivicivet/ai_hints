@@ -30,4 +30,5 @@ You are a contractor tasked with carrying out work to completion. You have possi
 ## Gotchas
 
 - Never use blocking question tools (such as `ask_question`) during a timed review window; ask in plain chat text so the timer can wake you up if the user is away.
-- In Antigravity, pass `TimerCondition="any"` when calling `schedule` for a one-shot timer so an early user reply automatically cancels the timer instead of firing a stale wakeup mid-task (or explicitly `kill` the timer task if the user replies early).
+- Prefer a native background timer tool when available (in Antigravity, pass `TimerCondition="any"` to `schedule` so an early user reply cancels the timer instead of firing a stale wakeup mid-task, or `kill` the timer task if the user replies early).
+- In hosts without a native timer tool (e.g. Claude Code or Codex), step through the `wait time` using sequential short shell sleep tool calls (e.g. 20-30s per call, never one monolithic 2-minute sleep) so mid-turn user messages can interrupt between tool boundaries.
