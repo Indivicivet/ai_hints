@@ -28,7 +28,7 @@ Run the helper script:
 python claude_setup.py
 ```
 
-This will symlink the entire `~/.claude/skills` folder to this repo, and set up or append `@/path/to/rules/AGENTS.md` in `~/.claude/CLAUDE.md`.
+This will symlink (or junction on Windows) the entire `~/.claude/skills` folder to this repo, and set up or append `@/path/to/rules/AGENTS.md` in `~/.claude/CLAUDE.md`.
 
 Note: Claude Chat / Cowork run in Anthropic cloud. You can manually upload skills in the app but must do this one at a time.
 
@@ -58,8 +58,8 @@ Skills developed based on workflow, desired assumptions etc -- typically using G
 
 - [avoid-those-mistakes](./skills/avoid-those-mistakes/SKILL.md): Diagnose agent mistakes or flawed prompt/skill guidance and update governing skills or AGENTS.md.
 - [bro-rethink](./skills/bro-rethink/SKILL.md): Stop and re-evaluate when thinking was lazy, ungrounded, or superficial.
-- [concise](./skills/concise/SKILL.md): Cut filler, omit preamble, and compress output to bare essentials.
 - [competent-contractor](./skills/competent-contractor/SKILL.md): Work autonomously with timed review windows at points of uncertainty or missing context.
+- [concise](./skills/concise/SKILL.md): Cut filler, omit preamble, and compress output to bare essentials.
 - [create-global-skill](./skills/create-global-skill/SKILL.md): Draft a cross-cutting, personal skill in ai_hints regardless of active workspace.
 - [create-project-skill](./skills/create-project-skill/SKILL.md): Draft a project-specific skill inside the current workspace repository.
 - [direct-web-cite](./skills/direct-web-cite/SKILL.md): Verify and extract verbatim quotes from live web pages as unmanipulated HTML citations.
@@ -93,12 +93,12 @@ Skills developed based on workflow, desired assumptions etc -- typically using G
 Engineering principles and discipline adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan / `@poteto`):
 
 - [principle-fix-root-causes](./skills/principle-fix-root-causes/SKILL.md): Trace bugs to root cause; no symptom-guard band-aids. (essentially unmodified)
-- [principle-laziness-protocol](./skills/principle-laziness-protocol/SKILL.md): Minimal diffs, consolidated decisions, and deletion over addition. (trimmed rules moved to AGENTS.md)
-- [principle-minimize-reader-load](./skills/principle-minimize-reader-load/SKILL.md): Interface compression and reduced mutable state. (trimmed rules moved to AGENTS.md)
+- [principle-laziness-protocol](./skills/principle-laziness-protocol/SKILL.md): Minimal diffs, consolidated decisions, and deletion over addition. (Diverged: call-hierarchy and pass-through rules folded into `rules/AGENTS.md`, sentence-case heading)
+- [principle-minimize-reader-load](./skills/principle-minimize-reader-load/SKILL.md): Interface compression and reduced mutable state. (Diverged: single-caller wrapper and pass-through layer rules folded into `rules/AGENTS.md`, sentence-case heading)
 - [unslop](./skills/unslop/SKILL.md): Detailed editing checklist, used when explicitly asked to unslop further. (Diverged: adapted rules around bolding, colons, em dashes, shorthand like e.g./i.e., and streamlined guidelines)
 
 ### Matt Pocock Skills
 
 Workflows and feedback loops adapted from [mattpocock/skills](https://github.com/mattpocock/skills):
 
-- [grilling](./skills/grilling/SKILL.md): Stress-test plans and assumptions through structured design-tree interview rounds. (Diverged: cleaned formatting/unicode artefacts, consolidated standalone prompt)
+- [grilling](./skills/grilling/SKILL.md): Stress-test plans and assumptions through structured design-tree interview rounds. (Diverged: stripped emojis and bolding to match `rules/AGENTS.md`, limited sub-agent dispatch to multi-step exploration, consolidated standalone prompt)
