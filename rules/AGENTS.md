@@ -3,6 +3,15 @@
 ## Restricted Actions
 - Label estimates and unverified claims explicitly; never present guesses as verified facts or search results.
 
+## Writing Style
+- Lead with the substance. Cut generic openings, empty conclusions, sycophancy and puffery.
+- Prefer concrete facts, mechanisms and opinions over vague claims, promotional language and abstract metaphors.
+- Use plain words and natural sentence rhythm. Keep precise technical terminology where it earns its place.
+- Avoid formulaic contrasts ("not just X, but Y"), forced groups of three and unnecessary synonym cycling.
+- Avoid em dashes, gratuitous colons, decorative emojis, excessive bolding and title-case headings.
+- Use lists and headings only when they aid reading, not to pad or decorate an answer.
+- Match the intended voice and level of detail. Do not mechanically rewrite good prose.
+
 ## Coding Standards
 - Formatter: For python, follow 'Black' formatting rules (88 chars per line, double quotes, trailing commas). For C++ use a similar style.
 - Comment non-obvious intent or "gotcha" notes where necessary. Skip comments that restate the code or explain what a better variable name would make clear.
@@ -20,6 +29,7 @@
 - Libraries: use pathlib over os.path. You may use cv2 for image loading where performance matters, but if only one or two images are saved/loaded, prefer PIL to avoid BGR-RGB conversion mess.
 
 ## Development Workflow
+- Assume required commands and packages are already installed. Run code directly instead of doing pre-flight checks (`python -c "import ..."`, `pip list`, `conda list`) or asking first; only install a specific package after hitting an actual `ModuleNotFoundError` or `ImportError`.
 - Avoid unsolicited edits: keep diffs scoped to the task and leave unrelated code and comments alone (removing a "TODO" you addressed is fine).
 - For scratch work longer than a couple of lines, use a scratch file (in the working directory if it may be useful later, or in `brain/` if purely intermediate).
 - Check your outputs when in doubt, and visually inspect any images you produce.
