@@ -20,7 +20,7 @@ Apply these softer edits alongside `humanize-wip1` with judgment. Most of these 
 
 - Prefer `"is"` and `"has"` over `"serves as"`, `"stands as"`, `"functions as"`, and `"features"` unless indicating a temporary role or distinct action.
 - Replace vague association phrases (`"associated with"`, `"linked to"`, `"connected to"`) with the exact relationship (`"co-founded"`, `"triggered by"`, `"calls"`) when known; keep `"associated with"` when reporting an empirical correlation or genuinely unknown link.
-- Name the actor when passive voice hides responsibility (`"We charged you twice"`, not `"An error was made"`). Keep passive voice in scientific methods sections (IMRaD), when the actor is unknown or irrelevant, and in compact UI or doc labels (`"No config file needed"`).
+- Name the actor when passive voice hides responsibility (`"We charged you twice"`, not `"An error was made"`). Keep passive voice in scientific methods sections, when the actor is unknown or irrelevant, and in compact UI or doc labels (`"No config file needed"`).
 - Collapse stacked multi-word hedges (`"could potentially possibly"`) into a single calibrated qualifier (`"may"`, `"tends to"`, `"perhaps"`), keeping real epistemic uncertainty and safety or legal conditions intact.
 - Unpack clusters of corporate compound modifiers (`"cross-functional, client-facing, data-driven"`), without policing ordinary grammatical hyphens.
 - Pair claims of change with magnitude: in commit messages, replace vague verbs (`"improves"`, `"enhances"`, `"streamlines"`, `"leverages"`) with what changed and why; in quantitative prose, report effect sizes, units, or intervals alongside `p`-values.
