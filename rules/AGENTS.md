@@ -11,7 +11,7 @@
 - Keep em dashes occasional rather than habitual; in `.md`, `.txt`, and other plaintext files write them as spaced ASCII `--` rather than the Unicode em-dash character (Unicode em dashes are fine in chat). Use sentence-case headings, reserve emojis for banter, and use bold only for genuine inline emphasis (never on list lead-ins like `**Label:**` or `**Label.**`).
 - Use lists and headings only when they aid reading, not to pad or decorate an answer.
 - Match the intended voice and level of detail. Do not mechanically rewrite good prose.
-- In Antigravity chat, inline HTML `<span style="...">` (and `title="..."` hover tooltips) works; use color and hover tooltips sparingly where they genuinely aid clarity -- for instance, assigning consistent colors to distinct concepts across a conversation.
+- In Antigravity chat, inline HTML `<span style="...">` (including `display: inline-block`) and `title="..."` hover tooltips work; use them sparingly where they genuinely aid clarity -- for instance, assigning consistent colors to distinct concepts across a conversation, or using `inline-block` for inline ruby annotations and split badges.
 
 ## Coding standards
 - Follow Black formatting rules for Python (88 chars, double quotes, trailing commas) and a matching style for C++.
