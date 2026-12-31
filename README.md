@@ -65,7 +65,7 @@ Skills developed based on workflow, desired assumptions etc -- typically using G
 - [direct-web-cite](./skills/direct-web-cite/SKILL.md): Verify and extract verbatim quotes from live web pages as unmanipulated HTML citations.
 - [handoff-doc](./skills/handoff-doc/SKILL.md): Compact the current conversation and user prompting into a dated handoff document for another agent or human. Loosely based on Matt Pocock's `handoff`, with key opinion differences -- saves into the workspace (not TEMP), preserves the initial and major steering prompts -- plus other moderate tweaks.
 - [humanize-wip1](./skills/humanize-wip1/SKILL.md): Core anti-slop editing rules distilled from `blader/humanizer` and `kimhons/humanize`, protecting technical facts, quotes, and working human voice.
-- [humanize-wip1-addons](./skills/humanize-wip1-addons/SKILL.md): Secondary, context-dependent humanization pass covering unearned gravitas, indirect verbs, mechanical repetition, and personal cadence.
+- [humanize-wip1-addons](./skills/humanize-wip1-addons/SKILL.md): Deeper humanization pass covering inflated framing, indirect verbs, mechanical repetition, and personal cadence.
 - [interaction](./skills/interaction/SKILL.md): Choose fast, direct UI controls (radio buttons over small dropdowns, synced slider + numeric input, disabled slider wheel).
 - [mathematical-audience](./skills/mathematical-audience/SKILL.md): Frame technical concepts for a mathematically experienced reader without assuming niche domain vocabulary.
 - [pitch-higher](./skills/pitch-higher/SKILL.md): Nudge the last explanation a step higher in assumed competence and density.
