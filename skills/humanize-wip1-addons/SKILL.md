@@ -10,7 +10,7 @@ Apply these edits alongside `humanize-wip1` to cut inflated framing, tighten ver
 ## Inflated framing and boilerplate
 
 - Cut pseudo-profound wrappers (`"at its core"`, `"what really matters"`, `"the currency of"`, `"the architecture of"`) unless a metaphor clarifies an unfamiliar mechanism.
-- Scale significance to the actual delta. Do not frame a routine speedup or patch as a major shift, and end on the concrete open problem, limitation, or next step rather than an upbeat wrap-up.
+- Match the tone to the actual change. Do not frame a routine speedup or patch as a major shift, and end on the concrete open problem, limitation, or next step rather than an upbeat wrap-up.
 - In academic and technical drafts, replace self-praising methodology phrases (`"first comprehensive..."`, `"rigorous analysis"`, `"careful evaluation"`, `"systematic investigation"`) with the specific scope gap and actual method parameters.
 - Cut straw-man concessions nobody raised (`"I'm not saying X doesn't matter"`, `"don't get me wrong"`, `"a tempting approach would be"`). Keep genuine trade-offs and real objections the reader faces.
 - When cutting vague unattributed claims, either supply the concrete source and measurement or drop the claim -- never leave an unsourced assertion standing as bare fact.
