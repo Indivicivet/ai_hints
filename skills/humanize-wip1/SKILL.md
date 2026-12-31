@@ -1,11 +1,11 @@
 ---
 name: humanize-wip1
-description: Strip high-confidence AI writing tells while protecting technical facts, quotes, and working human voice. Use when asked to humanize prose, clean up AI-drafted text, or run humanize-wip1.
+description: Strip core AI formatting and structural tells while protecting technical facts, quotes, and working human voice. Use when asked to humanize prose, clean up AI-drafted text, or run humanize-wip1.
 ---
 
 # Humanize (WIP 1 -- core rules)
 
-Edit prose to remove unmistakable AI writing habits without flattening a working human voice or altering facts.
+Edit prose to remove recurring AI structural and formatting habits without flattening a working human voice or altering facts. Most of these patterns are weak signals in isolation -- intervene when several cluster together or drag a passage down, and leave deliberate stylistic choices alone.
 
 ## Guardrails
 

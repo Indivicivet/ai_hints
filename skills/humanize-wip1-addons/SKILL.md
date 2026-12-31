@@ -1,11 +1,11 @@
 ---
 name: humanize-wip1-addons
-description: Secondary humanization pass for softer, context-dependent AI habits -- inflated gravitas, indirect verbs, mechanical repetition, and flat cadence. Use alongside humanize-wip1 when prose still feels stiff or ceremonial, or when humanize-wip1-addons is requested.
+description: Deeper humanization pass targeting inflated framing, indirect verbs, mechanical repetition, and flat machine cadence. Use alongside humanize-wip1 when prose still feels stiff or ceremonial, or when humanize-wip1-addons is requested.
 ---
 
 # Humanize (WIP 1 -- context-dependent addons)
 
-Apply these softer edits alongside `humanize-wip1` with judgment. Most of these patterns are weak signals in isolation -- intervene when several cluster together or drag a passage down, and leave deliberate stylistic choices alone.
+Apply these edits alongside `humanize-wip1` to deflate ceremonial framing, tighten verbs and claims, break mechanical repetition, and restore human cadence.
 
 ## Deflate unearned gravitas and stock arcs
 
