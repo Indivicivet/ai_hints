@@ -9,7 +9,7 @@ Include the date in the filename -- name as `HANDOFF-YYYY-MM-DD.md` if general f
 
 Start the document with the date and time you wrote it, the current commit ID (if relevant) and caveat if some claims are true now but may have moved on: check any state (branches, PRs, issues) before acting on it. Check for uncommitted changes and flag these to the user.
 
-Record clearly what the user asked for. You may include verbatim (or possibly a slightly redacted or trimmed version of) the initial prompt, and any major follow-up prompts that caused a lot of steering in the approach. You may include interjections about things that were clarified or updated later in the chat, with `[clarification: ...]` or similar. Skip any prompts that were for tiny detail tweaks. An example:
+Record clearly what the user asked for. You may include verbatim (or possibly a slightly redacted or trimmed version of, using `[...]`) the initial prompt, and any major follow-up prompts that caused a lot of steering in the approach. You may include interjections about things that were clarified or updated later in the chat, with `[clarification: ...]` or similar. Skip any prompts that were for tiny detail tweaks. An example:
 
 ```
 Initial prompt:
