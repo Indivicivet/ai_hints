@@ -99,3 +99,4 @@ Engineering principles and discipline adapted from [pstack](https://github.com/c
 Workflows and feedback loops adapted from [mattpocock/skills](https://github.com/mattpocock/skills):
 
 - [grilling](./skills/grilling/SKILL.md): Stress-test plans and assumptions through structured design-tree interview rounds. (Diverged: stripped emojis and bolding to match `rules/AGENTS.md`, limited sub-agent dispatch to multi-step exploration, consolidated standalone prompt)
+- [handoff-doc](./skills/handoff-doc/SKILL.md): Compact the current conversation into a handoff document in the OS temp directory for another agent to pick up. (Frontmatter name: `handoff`)
