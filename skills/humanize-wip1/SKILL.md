@@ -16,7 +16,7 @@ Edit prose to remove unmistakable AI writing habits without flattening a working
 ## Headings, formatting, and punctuation
 
 - Use short, plain sentence-case topic headings (`## Options`, `## Comparison`, `## Retry policy`) instead of editorialized slogans or clause-length teasers (`## How the six options compare`, `## All six options, on one screen`). Drop repeated titles and ornamental dividers.
-- Strip decorative emojis from headings and bullet lists. Keep emojis only for banter or rare cases where an iconographic marker carries real semantic or status meaning.
+- Strip decorative and metaphorical emojis from headings and bullet lists (no rocket icons for "launching" a feature or checkmarks as bullet padding). Keep emojis only for banter or rare cases where an icon carries literal, clear information (e.g. a rocket when literally discussing rockets).
 - Do not bold routine nouns for decoration, and do not write inline-header lists where a bold label repeats or announces the sentence (`- **Search:** Search now checks invoices`). Write plain prose; keep labels only for genuine definitions, warnings, or distinct option names being compared.
 - Use straight ASCII quotes (`"` and `'`) in new Markdown and plaintext prose rather than Unicode curly quotes, leaving existing direct quotations untouched.
 
