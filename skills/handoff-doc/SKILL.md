@@ -1,18 +1,18 @@
 ---
-name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
-argument-hint: "What will the next session be used for?"
-disable-model-invocation: true
+name: handoff-doc
+description: Compact the current conversation and user prompting into a handoff document for another agent or human to pick up, now or in the future.
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+Write a handoff document summarising the current conversation so a fresh agent or human can continue the work. Save to an appropriate place in the current workspace.
 
-Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+Include the date in the filename -- name as `HANDOFF-YYYY-MM-DD.md` if general for the folder you've been working in (note this could be a user-specified subfolder, not necessarily the root workspace directory), or `HANDOFF-<topic>-YYYY-MM-DD.md` if the conversation was for a specific discussion, feature, topic etc.
 
-Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
+Start the document with the date and time you wrote it, the current commit ID (if relevant) and caveat if some claims are true now but may have moved on: check any state (branches, PRs, issues) before acting on it. Check for uncommitted changes and flag these to the user.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+Record clearly what the user asked for. You may include verbatim (or possibly a slightly redacted or trimmed version of) the initial prompt, and any major follow-up prompts that caused a lot of steering in the approach. You may include interjections about things that were clarified or updated later in the chat, with `[clarification: ...]` or similar. Skip any prompts that were for tiny detail tweaks.
+
+Do not duplicate content already captured in other artifacts in the repo. Reference them by path, URL or commit ID instead.
 
 Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+If the user passed arguments or stated a specific purpose, treat them as a description of what the next session will focus on and tailor the doc accordingly.
