@@ -63,6 +63,7 @@ Skills developed based on workflow, desired assumptions etc -- typically using G
 - [create-global-skill](./skills/create-global-skill/SKILL.md): Draft a cross-cutting, personal skill in ai_hints regardless of active workspace.
 - [create-project-skill](./skills/create-project-skill/SKILL.md): Draft a project-specific skill inside the current workspace repository.
 - [direct-web-cite](./skills/direct-web-cite/SKILL.md): Verify and extract verbatim quotes from live web pages as unmanipulated HTML citations.
+- [handoff-doc](./skills/handoff-doc/SKILL.md): Compact the current conversation and user prompting into a dated handoff document for another agent or human. Loosely based on Matt Pocock's, differing on a few points: saves into the workspace rather than OS temp (for humans and future sessions), preserves the initial and major steering prompts verbatim/trimmed with inline clarifications instead of relying purely on agent summaries, records the commit ID and flags uncommitted changes, and drops the "suggested skills" section.
 - [interaction](./skills/interaction/SKILL.md): Choose fast, direct UI controls (radio buttons over small dropdowns, synced slider + numeric input, disabled slider wheel).
 - [mathematical-audience](./skills/mathematical-audience/SKILL.md): Frame technical concepts for a mathematically experienced reader without assuming niche domain vocabulary.
 - [pitch-higher](./skills/pitch-higher/SKILL.md): Nudge the last explanation a step higher in assumed competence and density.
@@ -99,4 +100,3 @@ Engineering principles and discipline adapted from [pstack](https://github.com/c
 Workflows and feedback loops adapted from [mattpocock/skills](https://github.com/mattpocock/skills):
 
 - [grilling](./skills/grilling/SKILL.md): Stress-test plans and assumptions through structured design-tree interview rounds. (Diverged: stripped emojis and bolding to match `rules/AGENTS.md`, limited sub-agent dispatch to multi-step exploration, consolidated standalone prompt)
-- [handoff-doc](./skills/handoff-doc/SKILL.md): Compact the current conversation into a handoff document in the OS temp directory for another agent to pick up. (Frontmatter name: `handoff`)
