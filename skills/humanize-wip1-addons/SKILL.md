@@ -3,18 +3,18 @@ name: humanize-wip1-addons
 description: Deeper humanization pass targeting inflated framing, indirect verbs, mechanical repetition, and flat machine cadence. Use alongside humanize-wip1 when prose still feels stiff or ceremonial, or when humanize-wip1-addons is requested.
 ---
 
-# Humanize (WIP 1 -- context-dependent addons)
+# Humanize (WIP 1 -- deeper addons)
 
 Apply these edits alongside `humanize-wip1` to deflate ceremonial framing, tighten verbs and claims, break mechanical repetition, and restore human cadence.
 
-## Deflate unearned gravitas and stock arcs
+## Deflate unearned gravitas and boilerplate
 
 - Cut pseudo-profound wrappers (`"at its core"`, `"what really matters"`, `"the currency of"`, `"the architecture of"`) unless a metaphor clarifies an unfamiliar mechanism.
-- Scale significance to the actual delta. Do not frame a routine speedup or patch as a milestone or sweeping trend, and replace stock `"despite challenges... continues to thrive"` or `"the future looks bright"` endings with the concrete open problem, ticket, or next step.
-- In academic and technical drafts, replace self-praising boilerplate (`"to the best of our knowledge, this constitutes the first comprehensive..."`, `"rigorous analysis"`, `"careful evaluation"`, `"meticulous review"`) with the specific scope gap and actual method parameters.
-- Cut straw-man objections nobody raised (`"I'm not saying X doesn't matter"`, `"don't get me wrong"`, `"a tempting approach would be"`). Keep genuine trade-offs and real objections the reader faces.
-- When cutting vague appeals to prestige (`"experts say"`, `"industry reports show"`), either supply the concrete source and measurement or drop the claim -- never leave an unsourced assertion standing as bare fact.
-- Strip unprompted brochure adjectives (`"vibrant"`, `"nestled"`, `"boasts"`, `"groundbreaking"`) from neutral docs and analysis, while keeping genuine enthusiasm and offers in actual pitches.
+- Scale significance to the actual delta. Do not frame a routine speedup or patch as a major shift, and end on the concrete open problem, limitation, or next step rather than an upbeat wrap-up.
+- In academic and technical drafts, replace self-praising methodology phrases (`"first comprehensive..."`, `"rigorous analysis"`, `"careful evaluation"`, `"systematic investigation"`) with the specific scope gap and actual method parameters.
+- Cut straw-man concessions nobody raised (`"I'm not saying X doesn't matter"`, `"don't get me wrong"`, `"a tempting approach would be"`). Keep genuine trade-offs and real objections the reader faces.
+- When cutting vague unattributed claims, either supply the concrete source and measurement or drop the claim -- never leave an unsourced assertion standing as bare fact.
+- Strip unprompted hype adjectives (`"seamless"`, `"effortless"`, `"robust"`, `"out-of-the-box"`) from neutral docs and analysis, while keeping genuine enthusiasm and offers in actual pitches.
 
 ## Tighten indirect verbs, vague glue, and unquantified claims
 
@@ -29,7 +29,6 @@ Apply these edits alongside `humanize-wip1` to deflate ceremonial framing, tight
 
 - Do not echo a heading in its opening sentence (`## Uptime` followed by `"Uptime is critical."`); begin directly with the substance.
 - Combine consecutive sentences that repeat the same subject-verb opening mechanically (`"We checked the logs. We checked the config."`), while keeping deliberate rhythmic anaphora.
-- Repeat the clearest noun or use a pronoun instead of cycling through strained synonyms for the same referent in one paragraph (`protagonist` / `main character` / `central figure` / `hero`).
 - When removing a repetitive tic, vary the surrounding sentence shapes rather than mechanically replacing every instance with a new uniform tic (such as swapping five dashes for five parenthetical asides).
 
 ## Let human cadence in where personal voice fits
