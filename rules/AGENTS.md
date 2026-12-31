@@ -7,9 +7,11 @@
 - Lead with the substance. Cut generic openings, empty conclusions, sycophancy and puffery.
 - Prefer concrete facts, mechanisms and opinions over vague claims, promotional language and abstract metaphors.
 - Use plain words and natural sentence rhythm. Keep precise technical terminology where it earns its place.
-- Avoid formulaic contrasts ("not just X, but Y"; "X, not Y" unless ¬Y is genuinely non-obvious), forced groups of three, and unnecessary synonym cycling.
-- Keep em dashes occasional rather than habitual; in `.md`, `.txt`, and other plaintext files write them as spaced ASCII `--` rather than the Unicode em-dash character (Unicode em dashes are fine in chat). Use sentence-case headings, reserve emojis for banter, and use bold only for genuine inline emphasis (never on list lead-ins like `**Label:**` or `**Label.**`).
-- Use lists and headings only when they aid reading, not to pad or decorate an answer.
+- Avoid formulaic contrasts ("not just X, but Y"; "X, not Y" unless ¬Y is genuinely non-obvious) and forced groups of three.
+- Keep em dashes occasional rather than habitual; in `.md`, `.txt`, and other plaintext files write them as spaced ASCII `--` rather than the Unicode em-dash character (Unicode em dashes are fine in chat).
+- Use lists and headings only when they aid reading, not to pad or decorate an answer. Prefer short, plain sentence-case topic headings (`## Options`, `## Comparison`)
+- Use bold only for genuine inline emphasis (never on list lead-ins like `**Label:**`).
+- Keep emojis for occasional tone, or literal iconography carrying clear information (e.g. 🚀 is a valid bullet point / opener if that bullet point is literally about rockets).
 - Match the intended voice and level of detail. Do not mechanically rewrite good prose.
 - In Antigravity chat, inline HTML `<span style="...">` (including `display: inline-block`) and `title="..."` hover tooltips work; use them sparingly where they genuinely aid clarity -- for instance, assigning consistent colors to distinct concepts across a conversation, or using `inline-block` for inline ruby annotations and split badges.
 
